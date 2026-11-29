@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T03:27:12.565Z",
+  "updatedAt": "2026-11-29T11:26:56.490Z",
   "channel": {
     "id": "UCNhXHBT6Efo1xEjIGKgPNKw",
     "url": "https://www.youtube.com/@NagiKumoChillFi",
@@ -7,6 +7,13 @@
     "source": "youtube-data-api"
   },
   "videos": [
+    {
+      "videoId": "I0wmgW6KZqo",
+      "title": "Christmas in Vice City with Nagi &amp; Kumo 🎄🌴 | lofi beats to slow down to",
+      "published": "2026-11-29T04:56:44Z",
+      "author": "NagiKumo ChillFi",
+      "link": "https://www.youtube.com/watch?v=I0wmgW6KZqo"
+    },
     {
       "videoId": "uX_RcskS7yI",
       "title": "Rainy Airport Lofi — This is why YOU stayed",
@@ -83,13 +90,6 @@
       "published": "2026-09-07T00:03:09Z",
       "author": "NagiKumo ChillFi",
       "link": "https://www.youtube.com/watch?v=xy4Bzncz4Vs"
-    },
-    {
-      "videoId": "kx1xtZY7Jdc",
-      "title": "Don&#39;t miss the next lofi drop 🎧🐱 #lofi #anime #beats",
-      "published": "2026-09-06T23:34:56Z",
-      "author": "NagiKumo ChillFi",
-      "link": "https://www.youtube.com/watch?v=kx1xtZY7Jdc"
     }
   ]
 }
