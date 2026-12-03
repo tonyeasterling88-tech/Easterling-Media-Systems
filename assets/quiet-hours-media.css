@@ -1,0 +1,133 @@
+/* Quiet Hours · NagiKumo gallery and studio build note */
+.nagi-page, .nagi-analytics {
+  --paper: var(--qh-paper, #f7f4e9);
+  --ink: var(--qh-ink, #213d32);
+  --subtle: var(--qh-muted, #4e5f50);
+  --line: var(--qh-rule, #abb3a4);
+  --wash: var(--qh-soft, #e8ecdd);
+  --type: var(--qh-serif, Georgia, "Times New Roman", serif);
+  --gutter: clamp(1.35rem, 5.25vw, 6rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+.nagi-page main, .nagi-analytics main { color: var(--ink); }
+.nagi-page main :is(h1, h2, h3), .nagi-analytics main :is(h1, h2, h3) {
+  font-family: var(--type);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.nagi-page .muted, .nagi-page .episode-copy p, .nagi-analytics .muted { color: var(--subtle); }
+.nagi-page main .btn, .nagi-analytics main .btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: none;
+  font-weight: 600;
+}
+.nagi-page main .btn.primary, .nagi-analytics main .btn.primary { background: var(--ink); color: var(--paper); }
+.nagi-page main .btn:hover, .nagi-analytics main .btn:hover { text-decoration: underline; text-underline-offset: .25em; }
+.nagi-page main :focus-visible, .nagi-analytics main :focus-visible { outline: 3px solid #a74d10; outline-offset: 3px; }
+.nagi-page .nagi-hero {
+  --nagi-hero-image: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.nagi-hero-inner { padding: clamp(2.5rem, 4.9vw, 5.5rem) var(--gutter); align-self: center; }
+.nagi-hero-art {
+  min-height: 100%;
+  background: var(--nagi-hero-image) center / cover no-repeat, url("nagikumo/rainy-cafe.jpg") 58% center / cover no-repeat;
+}
+.nagi-page .nagi-kicker, .nagi-page .world-note strong, .nagi-page .episode-copy span,
+.nagi-page .pulse-item > span, .nagi-page .journal-entry time, .nagi-analytics .eyebrow {
+  display: inline-block;
+  color: var(--subtle);
+  text-transform: uppercase;
+  font: 700 .72rem/1.45 "Segoe UI", Arial, sans-serif;
+  letter-spacing: .12em;
+}
+.nagi-hero-inner > .nagi-kicker::before { content: ""; display: inline-block; vertical-align: middle; width: 1.7rem; height: 2px; margin-right: .7rem; background: currentColor; }
+.nagi-page .nagi-hero h1 { margin: 1.3rem 0; max-width: 13ch; font-size: clamp(3.3rem, 5.8vw, 6.6rem); line-height: .98; letter-spacing: -.068em; }
+.nagi-hero h1 em { font-weight: 400; }
+.nagi-hero-inner > p, .nagi-section p, .channel-cta-inner p { max-width: 60ch; color: var(--subtle); }
+.nagi-hero-inner > p { max-width: 39ch; margin: 0; font-size: clamp(1rem, 1.18vw, 1.22rem); }
+.social-nav { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: 1.15rem; }
+.social-link { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); color: var(--ink); border-radius: 50%; }
+.social-link:hover { color: var(--ink); border-color: var(--ink); background: var(--wash); }
+.social-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.social-link.youtube svg, .social-link.tiktok svg { fill: currentColor; stroke: none; }
+.social-link .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nagi-shell, .channel-cta-inner { width: min(calc(100% - var(--gutter) * 2), 1440px); margin-inline: auto; }
+.nagi-page :is(.nagi-section, .season-map, .channel-cta) { padding-block: clamp(2.6rem, 5vw, 5.5rem); }
+.nagi-page :is(.nagi-section, .season-map, .channel-cta) h2 { margin: .65rem 0 1rem; font-size: clamp(2.2rem, 3.8vw, 4.6rem); max-width: 20ch; }
+.nagi-intro, .production-pulse, .adventure-journal, .season-head, .channel-cta-inner {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 6vw, 7.5rem); align-items: start;
+}
+.nagi-page .season-map { scroll-margin-top: 1rem; background: var(--wash); border-bottom: 1px solid var(--line); }
+.season-head { align-items: end; margin-bottom: 1.8rem; }
+.season-head p { margin: 0; max-width: 53ch; }
+.season-head .cta-row { margin-top: .9rem; }
+.episode-carousel { position: relative; padding-bottom: 3.9rem; }
+.episode-strip { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.episode-strip::-webkit-scrollbar { display: none; }
+.carousel-control { position: absolute; bottom: 0; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink); font: 1.35rem/1 var(--type); cursor: pointer; }
+.carousel-control.prev { right: 52px; }
+.carousel-control.next { right: 0; }
+.carousel-control:disabled { opacity: .43; cursor: default; }
+.carousel-control:not(:disabled):hover { background: var(--ink); color: var(--paper); }
+.episode { flex: 0 0 calc((100% - 3rem) / 4); min-width: 0; position: relative; scroll-snap-align: start; border-bottom: 1px solid var(--line); }
+.episode-watch { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: var(--ink); }
+.nagi-page main .episode-watch:focus-visible { outline-offset: -5px; outline-color: #ffdc88; }
+.episode-watch :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.episode-watch video { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.episode.is-previewing video { opacity: 1; }
+.episode-copy { padding: .75rem .1rem 1rem; }
+.nagi-page .episode-copy h3, .nagi-page .journal-entry h3, .nagi-page .pulse-item h3 { margin: .35rem 0; font-size: clamp(1.3rem, 1.75vw, 1.85rem); }
+.episode-copy p { margin: .4rem 0 0; line-height: 1.45; font-size: .95rem; }
+.nagi-section + .nagi-section { border-top: 1px solid var(--line); }
+.world-note, .journal-entry, .pulse-item { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.world-note p, .pulse-item p, .journal-entry p { margin: 0; }
+.pulse-item { grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: baseline; }
+.pulse-item > strong { font: italic 1.35rem/1 var(--type); }
+.sound-band { padding: 1.4rem; margin-top: 1.5rem; background: var(--wash); border-left: 2px solid var(--ink); }
+.sound-band ul { margin: .55rem 0 0; padding-left: 1.2rem; color: var(--subtle); }
+.journal-entries { margin-top: 1.4rem; }
+.journal-image { margin: 0; }
+.journal-image img { display: block; width: 100%; max-height: 580px; object-fit: cover; object-position: center; }
+.nagi-page .channel-cta { background: var(--wash); border-top: 1px solid var(--line); }
+.channel-cta-inner { align-items: center; }
+.channel-cta-inner::after { content: ""; align-self: stretch; min-height: 205px; background: url("nagikumo/nagikumo-channel-banner.png") center/cover no-repeat; }
+.nagi-analytics .build-detail-hero, .nagi-analytics .problem-band { margin: 0; min-height: auto; padding: clamp(3rem, 6vw, 6.5rem) 0; border-radius: 0; background: var(--paper); }
+.nagi-analytics .detail-shell { width: min(calc(100% - var(--gutter) * 2), 1440px); }
+.nagi-analytics .build-detail-grid { grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: start; }
+.nagi-analytics .build-detail-grid h1 { font-size: clamp(3rem, 5.3vw, 6rem); max-width: 15ch; margin: .8rem 0 1.4rem; }
+.nagi-analytics .project-facts-panel { min-height: auto; background: var(--wash); border: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.nagi-analytics .project-facts-panel h2 { font: 700 .75rem/1.5 "Segoe UI", sans-serif; letter-spacing: .11em; }
+.nagi-analytics .project-facts-panel dl > div { border-top: 1px solid var(--line); padding-top: .35rem; }
+.nagi-analytics .project-facts-panel dt { color: var(--subtle); }
+.nagi-analytics .project-facts-panel dd { color: var(--ink); }
+.nagi-analytics .problem-band { border-top: 1px solid var(--line); }
+.nagi-analytics .problem-band h2 { font-size: clamp(2.2rem, 3vw, 3.6rem); }
+.nagi-analytics .detail-card { background: transparent; backdrop-filter: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 1.2rem 0; }
+.nagi-analytics .detail-card h3 { font-size: 1.7rem; }
+@media (max-width: 980px) { .episode { flex-basis: calc((100% - 1rem) / 2); } }
+@media (max-width: 760px) {
+  .nagi-page .nagi-hero, .nagi-intro, .production-pulse, .adventure-journal, .season-head, .channel-cta-inner, .nagi-analytics .build-detail-grid { grid-template-columns: 1fr; }
+  .nagi-hero-art { min-height: 0; aspect-ratio: 16/8; }
+  .nagi-page .nagi-hero h1 { font-size: clamp(3.35rem, 11vw, 5.2rem); }
+  .world-note, .journal-entry { grid-template-columns: 4.2rem minmax(0, 1fr); gap: .8rem; }
+  .pulse-item { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .pulse-item > span { grid-column: 2; }
+  .channel-cta-inner::after { min-height: 0; aspect-ratio: 16/6; }
+}
+@media (max-width: 640px) { .episode { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .episode-strip { scroll-behavior: auto; } .episode-watch video { transition: none; } }

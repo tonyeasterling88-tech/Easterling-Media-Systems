@@ -12,27 +12,32 @@
   <meta property="og:url" content="https://www.easterlingmediasystems.com/newsletters.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <link rel="stylesheet" href="assets/newsletter.css?v=20260930" />
+  <link rel="stylesheet" href="assets/newsletter.css?v=20261203" />
   <script defer src="assets/site.js"></script>
   <script defer src="assets/newsletters.js?v=20260930"></script>
+  <link rel="stylesheet" href="assets/quiet-hours.css">
 </head>
 <body class="newsletter-page">
-<header>
-  <div class="container nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="assets/Easterlingms_logo.png" alt="Easterling Media &amp; Systems logo" />
-      <span class="brand-text">Easterling Media &amp; Systems</span>
-    </a>
-    <nav><ul><li><a href="builds.html">Builds</a></li><li><a href="blogs.html">Blog</a></li><li><a href="newsletters.html" aria-current="page">Newsletter</a></li><li><a href="content.html">Content</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-  </div>
+<a class="qh-skip" href="#main-content">Skip to content</a>
+<header class="qh-mast">
+  <a class="qh-wordmark" href="index.html" aria-label="Easterling Media &amp; Systems home">
+    <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
+  </a>
+  <nav class="qh-nav" aria-label="Primary navigation">
+    <a class="qh-support" href="index.html#pilot">The pilot</a>
+    <a href="index.html#workshop">Workshop</a>
+    <a class="qh-support" href="about.html">About</a>
+    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
-<main class="ems-newsletter">
+<main id="main-content" class="ems-newsletter">
   <div class="ems-intro">
     <p class="ems-kicker">Easterling Media &amp; Systems / The newsletter</p>
     <h1>Notes from the working desk.</h1>
     <p>Products, practical systems, and the creative work behind NagiKumo ChillFi. Every issue stays here in the on-site archive.</p>
-    <a href="#newsletter-reader">Read the current issue ↓</a>
+    <div class="ems-jumps"><a href="#newsletter-reader">Read the issue <span aria-hidden="true">↓</span></a><a href="#newsletter-archive">Browse the archive <span aria-hidden="true">↓</span></a></div>
   </div>
+  <div class="ems-reading-room">
   <div id="newsletter-reader" data-newsletter-latest-issue aria-live="polite">
     <p class="ems-loading" role="status">Loading the latest issue…</p>
   </div>
@@ -44,7 +49,26 @@
     </div>
     <div data-newsletter-archive><p class="ems-loading" role="status">Loading issues…</p></div>
   </section>
+  </div>
 </main>
-<footer><div class="container"><div class="footer-links"><a href="builds.html">Builds</a><a href="blogs.html">Blog</a><a href="newsletters.html">Newsletter</a><a href="content.html">Content</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div></footer>
+<footer class="qh-footer">
+  <p>&copy; 2026 Easterling Media &amp; Systems</p>
+  <nav aria-label="Site directory">
+    <a href="builds.html">Builds</a>
+    <a href="blogs.html">Writing</a>
+    <a aria-current="page" href="newsletters.html">Newsletter</a>
+    <a href="nagikumo-chillfi.html">NagiKumo ChillFi</a>
+    <a href="content.html">Content</a>
+    <a href="about.html">About Tony</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav class="qh-social" aria-label="Channel and email links">
+    <a href="https://www.youtube.com/@NagiKumoChillFi">YouTube</a>
+    <a href="https://www.instagram.com/nagikumochillfi/">Instagram</a>
+    <a href="https://www.tiktok.com/@nagikumochillfi">TikTok</a>
+    <a href="https://linktr.ee/NagiKumoChillFi">Linktree</a>
+    <a href="mailto:tonyeasterlingappsdev@gmail.com">Email</a>
+  </nav>
+</footer>
 </body>
 </html>

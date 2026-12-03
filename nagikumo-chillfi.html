@@ -46,611 +46,28 @@
       ]
     }
   </script>
-  <style>
-    :root {
-      --nagi-ink: #081018;
-      --nagi-warm: #f3b46f;
-      --nagi-pink: #f59ab4;
-      --nagi-mist: #dbeafe;
-      --nagi-cyan: #67e8f9;
-      --nagi-line: rgba(255, 255, 255, 0.13);
-    }
-
-    body {
-      overflow-x: clip;
-      background:
-        radial-gradient(circle at 16% 18%, rgba(245, 154, 180, 0.11), transparent 26rem),
-        radial-gradient(circle at 82% 8%, rgba(243, 180, 111, 0.12), transparent 26rem),
-        #050b18;
-    }
-
-    .nagi-hero {
-      --nagi-hero-image: url("assets/nagikumo/rainy-cafe.jpg");
-      min-height: calc(88svh - 84px);
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      padding: clamp(3.5rem, 8vw, 6rem) 1rem 3rem;
-      display: grid;
-      align-items: end;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(5, 11, 24, 0.92) 0%, rgba(5, 11, 24, 0.68) 40%, rgba(5, 11, 24, 0.18) 100%),
-        var(--nagi-hero-image);
-      background-position: center;
-      background-size: cover;
-    }
-
-    .nagi-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, transparent 72%, #050b18 100%),
-        linear-gradient(90deg, rgba(5, 11, 24, 0.28), transparent 62%);
-      pointer-events: none;
-    }
-
-    .nagi-shell,
-    .nagi-hero-inner {
-      width: min(100% - 2rem, 1120px);
-      margin: 0 auto;
-    }
-
-    .nagi-hero-inner {
-      position: relative;
-      z-index: 1;
-      animation: nagi-rise 760ms ease both;
-    }
-
-    .nagi-kicker {
-      color: var(--nagi-cyan);
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .nagi-hero h1 {
-      max-width: 11ch;
-      margin: 0.7rem 0 1rem;
-      font-size: clamp(3rem, 8vw, 6.4rem);
-      line-height: 0.92;
-      letter-spacing: 0;
-    }
-
-    .nagi-hero p {
-      max-width: 43rem;
-      margin: 0;
-      color: #eef6ff;
-      font-size: clamp(1.05rem, 2vw, 1.24rem);
-      line-height: 1.5;
-    }
-
-    .nagi-hero .cta-row {
-      margin-top: 1.6rem;
-    }
-
-    .nagi-hero .btn {
-      background: rgba(5, 11, 24, 0.58);
-      backdrop-filter: blur(10px);
-    }
-
-    .nagi-hero .btn.primary {
-      background: var(--nagi-warm);
-      color: #170c04;
-      border-color: transparent;
-      box-shadow: 0 18px 50px rgba(243, 180, 111, 0.24);
-    }
-
-    .social-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      align-items: center;
-      margin-top: 1.4rem;
-    }
-
-    .social-link {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      width: 48px;
-      height: 48px;
-      border: 1px solid rgba(226, 232, 240, 0.2);
-      border-radius: 999px;
-      background: rgba(5, 11, 24, 0.48);
-      color: #fff7ed;
-      text-decoration: none;
-      backdrop-filter: blur(10px);
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .social-link:hover {
-      transform: translateY(-1px);
-      border-color: rgba(243, 180, 111, 0.62);
-      background: rgba(8, 18, 34, 0.78);
-      text-decoration: none;
-    }
-
-    .social-link svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .social-link.youtube svg,
-    .social-link.nagikumo svg,
-    .social-link.tiktok svg {
-      fill: currentColor;
-      stroke: none;
-    }
-
-    .social-link .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .nagi-section {
-      padding: 4.5rem 0;
-    }
-
-    .nagi-intro {
-      display: grid;
-      grid-template-columns: minmax(0, 0.78fr) minmax(320px, 1fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-
-    .nagi-intro h2,
-    .season-map h2,
-    .production-pulse h2,
-    .adventure-journal h2,
-    .channel-cta h2 {
-      margin: 0.5rem 0 0.8rem;
-      font-size: clamp(2rem, 4vw, 3.4rem);
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .nagi-intro p,
-    .production-pulse p,
-    .adventure-journal p,
-    .channel-cta p {
-      max-width: 66ch;
-    }
-
-    .world-notes {
-      display: grid;
-      gap: 1rem;
-      padding-top: 0.35rem;
-    }
-
-    .world-note {
-      display: grid;
-      grid-template-columns: 7.5rem minmax(0, 1fr);
-      gap: 1.2rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--nagi-line);
-    }
-
-    .world-note strong {
-      color: var(--nagi-warm);
-      text-transform: uppercase;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-    }
-
-    .world-note p {
-      margin: 0;
-    }
-
-    .season-map {
-      scroll-margin-top: 6rem;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      padding: 4.5rem 1rem;
-      background: #07111d;
-      border-top: 1px solid var(--nagi-line);
-      border-bottom: 1px solid var(--nagi-line);
-    }
-
-    .season-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 1.5rem;
-      align-items: end;
-      margin-bottom: 1.6rem;
-    }
-
-    .season-head p {
-      max-width: 38rem;
-      margin: 0;
-    }
-
-    .episode-carousel {
-      position: relative;
-    }
-
-    .episode-strip {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      scroll-behavior: smooth;
-      scroll-snap-type: inline mandatory;
-      scrollbar-width: none;
-    }
-
-    .episode-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .carousel-control {
-      position: absolute;
-      top: 50%;
-      z-index: 4;
-      display: grid;
-      place-items: center;
-      width: 3rem;
-      height: 3rem;
-      padding: 0;
-      border: 1px solid rgba(103, 232, 249, 0.42);
-      border-radius: 50%;
-      background: rgba(2, 6, 23, 0.9);
-      color: #f8fafc;
-      font: inherit;
-      font-size: 1.5rem;
-      cursor: pointer;
-      transform: translateY(-50%);
-      transition: background 180ms ease, border-color 180ms ease, opacity 180ms ease;
-    }
-
-    .carousel-control:hover:not(:disabled),
-    .carousel-control:focus-visible {
-      border-color: var(--nagi-cyan);
-      background: rgba(8, 47, 73, 0.96);
-      outline: 3px solid rgba(103, 232, 249, 0.24);
-      outline-offset: 3px;
-    }
-
-    .carousel-control:disabled {
-      opacity: 0.28;
-      cursor: default;
-    }
-
-    .carousel-control.prev {
-      left: -1.5rem;
-    }
-
-    .carousel-control.next {
-      right: -1.5rem;
-    }
-
-    .episode {
-      position: relative;
-      flex: 0 0 calc((100% - 3rem) / 4);
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--nagi-line);
-      background: #020617;
-      scroll-snap-align: start;
-    }
-
-    .episode-watch {
-      position: relative;
-      display: block;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-    }
-
-    .episode-watch:focus-visible {
-      outline: 3px solid var(--nagi-cyan);
-      outline-offset: -3px;
-    }
-
-    .episode img,
-    .episode video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform 420ms ease;
-    }
-
-    .episode video {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms ease, transform 420ms ease;
-    }
-
-    .episode.is-previewing video {
-      opacity: 1;
-    }
-
-    .episode-watch:hover img,
-    .episode-watch:hover video {
-      transform: scale(1.035);
-    }
-
-    .episode-copy {
-      padding: 1rem;
-    }
-
-    .episode-copy span {
-      color: var(--nagi-cyan);
-      font-weight: 900;
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .episode-copy h3 {
-      margin: 0.25rem 0;
-      font-size: 1.35rem;
-      line-height: 1.05;
-    }
-
-    .episode-copy p {
-      margin: 0;
-      color: #dbeafe;
-      font-size: 0.93rem;
-      line-height: 1.35;
-    }
-
-    .production-pulse {
-      display: grid;
-      grid-template-columns: minmax(0, 0.76fr) minmax(320px, 1fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-
-    .pulse-list {
-      display: grid;
-      gap: 0.8rem;
-    }
-
-    .pulse-item {
-      display: grid;
-      grid-template-columns: 4.5rem minmax(0, 1fr) 8rem;
-      gap: 1rem;
-      align-items: center;
-      padding: 0.95rem 0;
-      border-top: 1px solid var(--nagi-line);
-    }
-
-    .pulse-item:first-child {
-      border-top: 0;
-    }
-
-    .pulse-item strong {
-      color: #fff7ed;
-      font-size: 1.15rem;
-    }
-
-    .pulse-item span {
-      color: var(--nagi-warm);
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: right;
-    }
-
-    .pulse-item p {
-      margin: 0.15rem 0 0;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .sound-band {
-      margin: 0;
-      padding: clamp(1.25rem, 4vw, 2rem);
-      border: 1px solid rgba(243, 180, 111, 0.24);
-      border-radius: 8px;
-      background:
-        linear-gradient(135deg, rgba(243, 180, 111, 0.11), transparent 48%),
-        rgba(8, 18, 34, 0.72);
-    }
-
-    .sound-band ul {
-      display: grid;
-      gap: 0.65rem;
-      padding-left: 1.2rem;
-      margin-bottom: 0;
-      color: #dbeafe;
-    }
-
-    .adventure-journal {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(290px, 0.62fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
-    }
-
-    .journal-image {
-      position: sticky;
-      top: 7rem;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid var(--nagi-line);
-      background: #020617;
-    }
-
-    .journal-image img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-    }
-
-    .journal-entries {
-      display: grid;
-      gap: 1.15rem;
-      margin-top: 1.4rem;
-    }
-
-    .journal-entry {
-      display: grid;
-      grid-template-columns: 8rem minmax(0, 1fr);
-      gap: 1.2rem;
-      padding: 1.1rem 0;
-      border-top: 1px solid var(--nagi-line);
-    }
-
-    .journal-entry time {
-      color: var(--nagi-cyan);
-      font-weight: 900;
-    }
-
-    .journal-entry h3 {
-      margin: 0 0 0.35rem;
-      line-height: 1.12;
-    }
-
-    .journal-entry p {
-      margin: 0;
-    }
-
-    .channel-cta {
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      padding: 4.5rem 1rem;
-      background:
-        linear-gradient(90deg, rgba(5, 11, 24, 0.92), rgba(5, 11, 24, 0.58)),
-        url("assets/nagikumo/nagikumo-channel-banner.png");
-      background-size: auto 228%;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
-    .channel-cta-inner {
-      width: min(100% - 2rem, 1120px);
-      margin: 0 auto;
-    }
-
-    @keyframes nagi-rise {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 980px) {
-      .episode {
-        flex-basis: calc((100% - 1rem) / 2);
-      }
-    }
-
-    @media (max-width: 880px) {
-      .nagi-hero {
-        min-height: calc(86svh - 116px);
-        padding-top: 2.4rem;
-        background-position: 58% center;
-      }
-
-      .nagi-hero h1 {
-        font-size: clamp(2.8rem, 14vw, 4.3rem);
-      }
-
-      .nagi-intro,
-      .production-pulse,
-      .adventure-journal,
-      .world-note,
-      .journal-entry {
-        grid-template-columns: 1fr;
-      }
-
-      .season-head {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .pulse-item {
-        grid-template-columns: 1fr;
-      }
-
-      .pulse-item span {
-        text-align: left;
-      }
-
-      .journal-image {
-        position: static;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .episode {
-        flex-basis: 100%;
-      }
-
-      .carousel-control {
-        width: 2.75rem;
-        height: 2.75rem;
-      }
-
-      .carousel-control.prev {
-        left: -0.5rem;
-      }
-
-      .carousel-control.next {
-        right: -0.5rem;
-      }
-
-      .social-nav {
-        gap: 0.5rem;
-      }
-
-      .social-link {
-        width: 44px;
-        height: 44px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/quiet-hours-media.css" />
+  <link rel="stylesheet" href="assets/quiet-hours.css">
 </head>
-<body>
-<header>
-  <div class="container nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="assets/Easterlingms_logo.png" alt="Easterling Media &amp; Systems logo" />
-      <span class="brand-text">Easterling Media &amp; Systems</span>
-    </a>
-    <nav>
-      <ul>
-        <li><a href="builds.html">Builds</a></li>
-        <li><a href="blogs.html">Writing</a></li>
-        <li><a href="newsletters.html">Newsletter</a></li>
-        <li><a href="nagikumo-chillfi.html">NagiKumo</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<body class="nagi-page">
+<a class="qh-skip" href="#main-content">Skip to content</a>
+<header class="qh-mast">
+  <a class="qh-wordmark" href="index.html" aria-label="Easterling Media &amp; Systems home">
+    <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
+  </a>
+  <nav class="qh-nav" aria-label="Primary navigation">
+    <a class="qh-support" href="index.html#pilot">The pilot</a>
+    <a href="index.html#workshop">Workshop</a>
+    <a class="qh-support" href="about.html">About</a>
+    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
 
-<main>
+<main id="main-content">
   <section class="nagi-hero" data-youtube-latest-thumbnail>
     <div class="nagi-hero-inner">
       <span class="nagi-kicker">NagiKumo ChillFi</span>
-      <h1>Japanese LoFi stories for quiet focus.</h1>
+      <h1>Japanese lo-fi stories for <em>quiet focus.</em></h1>
       <p>Follow Nagi and Kumo through rainy cafes, tatami mornings, sunset train rides, and soft study worlds built for sleep, work, focus, and calm.</p>
       <div class="cta-row">
         <a class="btn primary" href="https://www.youtube.com/@NagiKumoChillFi" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
@@ -679,29 +96,7 @@
         </a>
       </div>
     </div>
-  </section>
-
-  <section class="nagi-shell nagi-section nagi-intro">
-    <div>
-      <span class="nagi-kicker">Channel World</span>
-      <h2>A calm anime travel diary with a production system behind it.</h2>
-      <p class="muted">NagiKumo ChillFi is built as a Season 1 journey, not a loose upload folder. Each episode has a place, mood, source image, music direction, and animation plan.</p>
-      <p class="muted">The sound is modern Japanese lo-fi pop rap instrumental: J-pop inspired chords, lo-fi rap bounce, soft 808 bass, Rhodes, koto, shamisen, shakuhachi, subtle taiko, vinyl warmth, and no vocals.</p>
-    </div>
-    <div class="world-notes" aria-label="NagiKumo continuity notes">
-      <div class="world-note">
-        <strong>Nagi</strong>
-        <p class="muted">Shy, quiet, reflective, intelligent, genuine, and slowly evolving from scene to scene.</p>
-      </div>
-      <div class="world-note">
-        <strong>Kumo</strong>
-        <p class="muted">Calm, curious, companionable, usually sleepy, and never chaotic.</p>
-      </div>
-      <div class="world-note">
-        <strong>Motion</strong>
-        <p class="muted">Static camera, subtle loops, rain, steam, warm lights, breathing, tiny resets, and no dramatic action.</p>
-      </div>
-    </div>
+    <div class="nagi-hero-art" aria-hidden="true"></div>
   </section>
 
   <section id="season-one" class="season-map">
@@ -839,6 +234,29 @@
     </div>
   </section>
 
+  <section class="nagi-shell nagi-section nagi-intro">
+    <div>
+      <span class="nagi-kicker">Channel World</span>
+      <h2>A calm anime travel diary with a production system behind it.</h2>
+      <p class="muted">NagiKumo ChillFi is built as a Season 1 journey, not a loose upload folder. Each episode has a place, mood, source image, music direction, and animation plan.</p>
+      <p class="muted">The sound is modern Japanese lo-fi pop rap instrumental: J-pop inspired chords, lo-fi rap bounce, soft 808 bass, Rhodes, koto, shamisen, shakuhachi, subtle taiko, vinyl warmth, and no vocals.</p>
+    </div>
+    <div class="world-notes" aria-label="NagiKumo continuity notes">
+      <div class="world-note">
+        <strong>Nagi</strong>
+        <p class="muted">Shy, quiet, reflective, intelligent, genuine, and slowly evolving from scene to scene.</p>
+      </div>
+      <div class="world-note">
+        <strong>Kumo</strong>
+        <p class="muted">Calm, curious, companionable, usually sleepy, and never chaotic.</p>
+      </div>
+      <div class="world-note">
+        <strong>Motion</strong>
+        <p class="muted">Static camera, subtle loops, rain, steam, warm lights, breathing, tiny resets, and no dramatic action.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="nagi-shell nagi-section production-pulse">
     <div>
       <span class="nagi-kicker">The Complete First Season</span>
@@ -918,6 +336,7 @@
 
   <section class="channel-cta">
     <div class="channel-cta-inner">
+      <div>
       <span class="nagi-kicker">Watch the World Unfold</span>
       <h2>Study, sleep, focus, or just stay a little longer.</h2>
       <p class="muted">Follow Nagi and Kumo through long-form lo-fi journeys made for study, sleep, focus, and the quiet moments between destinations.</p>
@@ -926,24 +345,29 @@
         <a class="btn" href="https://www.youtube.com/@NagiKumoChillFi/community" target="_blank" rel="noopener noreferrer">Connect to the Community</a>
         <a class="btn" href="content.html">Back to Content Hub</a>
       </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-links">
-      <a href="builds.html">Builds</a>
-      <a href="blogs.html">Writing</a>
-      <a href="newsletters.html">Newsletter</a>
-      <a href="nagikumo-chillfi.html">NagiKumo ChillFi</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://www.youtube.com/@NagiKumoChillFi" target="_blank" rel="noopener noreferrer">YouTube</a>
-    </div>
-    <p class="muted">Japanese lo-fi stories for study, sleep, focus, and calm.</p>
-    <p class="muted">&copy; 2026 Easterling Media &amp; Systems</p>
-  </div>
+<footer class="qh-footer">
+  <p>&copy; 2026 Easterling Media &amp; Systems</p>
+  <nav aria-label="Site directory">
+    <a href="builds.html">Builds</a>
+    <a href="blogs.html">Writing</a>
+    <a href="newsletters.html">Newsletter</a>
+    <a aria-current="page" href="nagikumo-chillfi.html">NagiKumo ChillFi</a>
+    <a href="content.html">Content</a>
+    <a href="about.html">About Tony</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav class="qh-social" aria-label="Channel and email links">
+    <a href="https://www.youtube.com/@NagiKumoChillFi">YouTube</a>
+    <a href="https://www.instagram.com/nagikumochillfi/">Instagram</a>
+    <a href="https://www.tiktok.com/@nagikumochillfi">TikTok</a>
+    <a href="https://linktr.ee/NagiKumoChillFi">Linktree</a>
+    <a href="mailto:tonyeasterlingappsdev@gmail.com">Email</a>
+  </nav>
 </footer>
 </body>
 </html>

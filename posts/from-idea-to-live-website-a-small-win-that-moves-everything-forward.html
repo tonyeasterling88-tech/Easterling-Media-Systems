@@ -11,12 +11,27 @@
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../assets/quiet-hours-articles.css" />
+  <link rel="stylesheet" href="../assets/quiet-hours.css">
 </head>
-<body>
-  <main class="container">
-    <article>
+<body class="qh-article-page">
+<a class="qh-skip" href="#main-content">Skip to content</a>
+<header class="qh-mast">
+  <a class="qh-wordmark" href="../index.html" aria-label="Easterling Media &amp; Systems home">
+    <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
+  </a>
+  <nav class="qh-nav" aria-label="Primary navigation">
+    <a class="qh-support" href="../index.html#pilot">The pilot</a>
+    <a href="../index.html#workshop">Workshop</a>
+    <a class="qh-support" href="../about.html">About</a>
+    <a class="qh-contact" href="../contact.html">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+  <main id="main-content" class="qh-reading">
+    <a class="qh-return" href="../blogs.html">← Back to writing</a>
+    <article class="qh-article">
       <h1>From Idea to Live Website: A Small Win That Moves Everything Forward</h1>
-      <p class="muted">Published: 2026-03-13 &middot; Author: Tony Easterling</p>
+      <p class="qh-byline"><span>Published: <time datetime="2026-03-13">2026-03-13</time></span><span aria-hidden="true">·</span><span>Author: Tony Easterling</span></p>
       <p>Today marks another small milestone in the journey: my website is now live on its own domain.</p>
       <p>For a long time, building things on the internet felt more complicated than it actually needed to be. Between hosting platforms, domain configuration, deployment pipelines, and figuring out where everything should live, it is easy to convince yourself that launching a website is some massive technical hurdle.</p>
       <p>It is not.</p>
@@ -39,14 +54,30 @@
       <p>The workflow is running smoothly.</p>
       <p>And the next focus is getting MindMark into the hands of early testers and continuing to build from there.</p>
     </article>
-    <section class="card">
+    <section class="qh-endnote">
       <h2>Interested in MindMark?</h2>
-      <p>If you want to follow the launch and hear when early testing opens up more broadly, join the newsletter.</p>
-      <form class="form-group">
-        <input type="email" placeholder="you@example.com" />
-        <button class="btn primary" type="submit">Subscribe</button>
-      </form>
+      <p>Follow the launch and early testing updates in the newsletter archive.</p>
+      <a class="btn primary" href="../newsletters.html">Read the newsletter</a>
     </section>
   </main>
+<footer class="qh-footer">
+  <p>&copy; 2026 Easterling Media &amp; Systems</p>
+  <nav aria-label="Site directory">
+    <a href="../builds.html">Builds</a>
+    <a href="../blogs.html">Writing</a>
+    <a href="../newsletters.html">Newsletter</a>
+    <a href="../nagikumo-chillfi.html">NagiKumo ChillFi</a>
+    <a href="../content.html">Content</a>
+    <a href="../about.html">About Tony</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+  <nav class="qh-social" aria-label="Channel and email links">
+    <a href="https://www.youtube.com/@NagiKumoChillFi">YouTube</a>
+    <a href="https://www.instagram.com/nagikumochillfi/">Instagram</a>
+    <a href="https://www.tiktok.com/@nagikumochillfi">TikTok</a>
+    <a href="https://linktr.ee/NagiKumoChillFi">Linktree</a>
+    <a href="mailto:tonyeasterlingappsdev@gmail.com">Email</a>
+  </nav>
+</footer>
 </body>
 </html>

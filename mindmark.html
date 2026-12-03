@@ -8,28 +8,23 @@
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/site.js"></script>
   <script type="module" src="assets/closed-testing.js"></script>
+  <link rel="stylesheet" href="assets/quiet-hours.css">
 </head>
 <body class="build-detail-page">
-<header>
-  <div class="container nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="assets/Easterlingms_logo.png" alt="Easterling Media &amp; Systems logo" />
-      <span class="brand-text">Easterling Media &amp; Systems</span>
-    </a>
-    <nav>
-      <ul>
-        <li><a href="builds.html">Builds</a></li>
-        <li><a href="blogs.html">Blog</a></li>
-        <li><a href="newsletters.html">Newsletter</a></li>
-        <li><a href="content.html">Content</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<a class="qh-skip" href="#main-content">Skip to content</a>
+<header class="qh-mast">
+  <a class="qh-wordmark" href="index.html" aria-label="Easterling Media &amp; Systems home">
+    <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
+  </a>
+  <nav class="qh-nav" aria-label="Primary navigation">
+    <a class="qh-support" href="index.html#pilot">The pilot</a>
+    <a href="index.html#workshop">Workshop</a>
+    <a class="qh-support" href="about.html">About</a>
+    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
 
-<main>
+<main id="main-content">
   <section class="build-detail-hero">
     <div class="detail-shell build-detail-grid">
       <div>
@@ -123,17 +118,17 @@
       <p>Use the Google account email you plan to use on your Android device. After you are added as a tester, download access is tied to the Android package <code>com.tonyeasterling88.mindmark</code>.</p>
       <form class="beta-form signup-form" data-closed-test-form data-source-page="mindmark">
         <div class="beta-form-grid">
-          <input name="name" type="text" placeholder="First name or display name" />
-          <input name="email" type="email" placeholder="Google account email" required />
-          <select name="device_type" aria-label="Device type">
-            <option value="">Device type</option>
+          <label>First name or display name <input name="name" type="text" autocomplete="given-name"></label>
+          <label>Google account email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Device type <select name="device_type">
+            <option value="">Select a device</option>
             <option value="android">Android</option>
             <option value="iphone">iPhone</option>
             <option value="either">Either</option>
-          </select>
-          <input name="phone_model" type="text" placeholder="Phone model" />
+          </select></label>
+          <label>Phone model <input name="phone_model" type="text"></label>
         </div>
-        <textarea name="heard_about" placeholder="How did you hear about MindMark?"></textarea>
+        <label>How did you hear about MindMark? <textarea name="heard_about"></textarea></label>
         <label class="checkbox-row">
           <input name="consent_marketing" type="checkbox" required />
           <span>I want updates about MindMark closed testing.</span>
@@ -151,18 +146,24 @@
   </section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-links">
-      <a href="builds.html">Builds</a>
-      <a href="blogs.html">Blog</a>
-      <a href="newsletters.html">Newsletter</a>
-      <a href="content.html">Content</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p class="muted">&copy; 2026 Easterling Media &amp; Systems</p>
-  </div>
+<footer class="qh-footer">
+  <p>&copy; 2026 Easterling Media &amp; Systems</p>
+  <nav aria-label="Site directory">
+    <a href="builds.html">Builds</a>
+    <a href="blogs.html">Writing</a>
+    <a href="newsletters.html">Newsletter</a>
+    <a href="nagikumo-chillfi.html">NagiKumo ChillFi</a>
+    <a href="content.html">Content</a>
+    <a href="about.html">About Tony</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav class="qh-social" aria-label="Channel and email links">
+    <a href="https://www.youtube.com/@NagiKumoChillFi">YouTube</a>
+    <a href="https://www.instagram.com/nagikumochillfi/">Instagram</a>
+    <a href="https://www.tiktok.com/@nagikumochillfi">TikTok</a>
+    <a href="https://linktr.ee/NagiKumoChillFi">Linktree</a>
+    <a href="mailto:tonyeasterlingappsdev@gmail.com">Email</a>
+  </nav>
 </footer>
 </body>
 </html>

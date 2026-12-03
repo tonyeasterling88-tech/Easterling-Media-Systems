@@ -9,45 +9,41 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/quiet-hours.css">
 </head>
 <body class="builds-page">
-<header>
-  <div class="container nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="assets/Easterlingms_logo.png" alt="Easterling Media &amp; Systems logo" />
-      <span class="brand-text">Easterling Media &amp; Systems</span>
-    </a>
-    <nav>
-      <ul>
-        <li><a href="builds.html">Builds</a></li>
-        <li><a href="blogs.html">Blog</a></li>
-        <li><a href="newsletters.html">Newsletter</a></li>
-        <li><a href="content.html">Content</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
+<a class="qh-skip" href="#main-content">Skip to content</a>
+<header class="qh-mast">
+  <a class="qh-wordmark" href="index.html" aria-label="Easterling Media &amp; Systems home">
+    <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
+  </a>
+  <nav class="qh-nav" aria-label="Primary navigation">
+    <a class="qh-support" href="index.html#pilot">The pilot</a>
+    <a href="index.html#workshop">Workshop</a>
+    <a class="qh-support" href="about.html">About</a>
+    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
 </header>
 
-<main class="page-shell">
+<main id="main-content" class="page-shell">
   <section class="command-hero">
-    <h1>The execution lab: From idea to systemized product.</h1>
-    <p class="muted">Exploring the archive of media and system projects.</p>
+    <p class="section-kicker">The workshop</p>
+    <h1>Builds.</h1>
+    <p class="muted">Explore the media and systems projects, from active builds to past experiments.</p>
   </section>
 
   <section>
-    <div class="filter-row" data-build-filter>
-      <button class="filter-btn is-active" type="button" data-filter="All">All Builds</button>
-      <button class="filter-btn" type="button" data-filter="Active">Active</button>
-      <button class="filter-btn" type="button" data-filter="Experiment">Experiment</button>
-      <button class="filter-btn" type="button" data-filter="Legacy">Legacy</button>
+    <div class="filter-row" data-build-filter role="group" aria-label="Filter builds by status">
+      <button class="filter-btn is-active" type="button" data-filter="All" aria-pressed="true">All Builds</button>
+      <button class="filter-btn" type="button" data-filter="Active" aria-pressed="false">Active</button>
+      <button class="filter-btn" type="button" data-filter="Experiment" aria-pressed="false">Experiment</button>
+      <button class="filter-btn" type="button" data-filter="Legacy" aria-pressed="false">Legacy</button>
     </div>
 
     <div class="archive-grid">
       <article class="card archive-card" data-status="Active">
         <span class="badge live">Active</span>
-        <h3><a href="mindmark.html">MindMark</a></h3>
+        <h2><a href="mindmark.html">MindMark</a></h2>
         <p class="muted">A private journaling and reflection app for capturing thoughts, reflections, and ideas with less friction.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Closed testing</li>
@@ -59,7 +55,7 @@
 
       <article class="card archive-card" data-status="Active">
         <span class="badge live">Active</span>
-        <h3><a href="easterling-media-systems.html">Easterling Media &amp; Systems</a></h3>
+        <h2><a href="easterling-media-systems.html">Easterling Media &amp; Systems</a></h2>
         <p class="muted">A public command center for builds, writing, newsletter growth, and product conversion paths.</p>
         <ul class="meta-list">
           <li><strong>Stack:</strong> HTML, CSS, Firebase, Sites</li>
@@ -71,7 +67,7 @@
 
       <article class="card archive-card" data-status="Active">
         <span class="badge live">Active</span>
-        <h3><a href="newsletter-infrastructure.html">Newsletter Infrastructure</a></h3>
+        <h2><a href="newsletter-infrastructure.html">Newsletter Infrastructure</a></h2>
         <p class="muted">The publishing pipeline behind the monthly builder issue: sync, drafting, review, and publish.</p>
         <ul class="meta-list">
           <li><strong>Stack:</strong> Firebase, Firestore, OpenAI, GitHub Actions</li>
@@ -83,7 +79,7 @@
 
       <article class="card archive-card" data-status="Active">
         <span class="badge live">Active</span>
-        <h3><a href="nagikumo-chillfi.html">NagiKumo ChillFi</a></h3>
+        <h2><a href="nagikumo-chillfi.html">NagiKumo ChillFi</a></h2>
         <p class="muted">A story-driven LoFi music and visual project with a growing Season 1 release archive.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Season 1 production</li>
@@ -95,7 +91,7 @@
 
       <article class="card archive-card" data-status="Legacy">
         <span class="badge beta">Legacy</span>
-        <h3><a href="finpilot-payoff.html">Finpilot Payoff</a></h3>
+        <h2><a href="finpilot-payoff.html">Finpilot Payoff</a></h2>
         <p class="muted">AI-guided debt payoff planning for everyday users.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Legacy (not currently active)</li>
@@ -107,7 +103,7 @@
 
       <article class="card archive-card" data-status="Legacy">
         <span class="badge beta">Legacy</span>
-        <h3><a href="familysync.html">FamilySync</a></h3>
+        <h2><a href="familysync.html">FamilySync</a></h2>
         <p class="muted">A calendar-first family hub for schedules, meals, medications, chores, and routines.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Legacy (not currently active)</li>
@@ -119,7 +115,7 @@
 
       <article class="card archive-card" data-status="Legacy">
         <span class="badge beta">Legacy</span>
-        <h3><a href="nagikumo-chillfi-analytics.html">NagiKumo ChillFi Analytics</a></h3>
+        <h2><a href="nagikumo-chillfi-analytics.html">NagiKumo ChillFi Analytics</a></h2>
         <p class="muted">Hosted analytics workspace for the NagiKumo ChillFi channel.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Legacy (not currently active)</li>
@@ -131,7 +127,7 @@
 
       <article class="card archive-card" data-status="Legacy">
         <span class="badge beta">Legacy</span>
-        <h3><a href="dronedash.html">DroneDash</a></h3>
+        <h2><a href="dronedash.html">DroneDash</a></h2>
         <p class="muted">A 16-bit neon city arcade delivery game.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Legacy (not currently active)</li>
@@ -143,7 +139,7 @@
 
       <article class="card archive-card" data-status="Legacy">
         <span class="badge beta">Legacy</span>
-        <h3><a href="northstar.html">North Star App</a></h3>
+        <h2><a href="northstar.html">North Star App</a></h2>
         <p class="muted">An internal app and toolset for running the consulting business (and later adapting it for clients).</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Legacy (not currently active)</li>
@@ -155,7 +151,7 @@
 
       <article class="card archive-card" data-status="Experiment">
         <span class="badge building">Experiment</span>
-        <h3><a href="lofi-stamp.html">LoFi Stamp</a></h3>
+        <h2><a href="lofi-stamp.html">LoFi Stamp</a></h2>
         <p class="muted">Desktop branding tool for finishing LoFi videos with watermark and CTA overlays.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Active development</li>
@@ -167,7 +163,7 @@
 
       <article class="card archive-card" data-status="Experiment">
         <span class="badge building">Experiment</span>
-        <h3><a href="breathmark.html">BreathMark</a></h3>
+        <h2><a href="breathmark.html">BreathMark</a></h2>
         <p class="muted">Tactical calm for high-stress moments, shaped around quick resets and low-friction usage.</p>
         <ul class="meta-list">
           <li><strong>Stage:</strong> Positioning + scope shaping</li>
@@ -179,7 +175,7 @@
 
       <article class="card archive-card" data-status="Legacy">
         <span class="badge beta">Legacy</span>
-        <h3><a href="pixel-chomp.html">Pixel Chomp</a></h3>
+        <h2><a href="pixel-chomp.html">Pixel Chomp</a></h2>
         <p class="muted">A small game project kept as a public proof point and playful build artifact.</p>
         <ul class="meta-list">
           <li><strong>Stack:</strong> Phaser, TypeScript, Vite, Capacitor</li>
@@ -193,18 +189,24 @@
   </section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-links">
-      <a href="builds.html">Builds</a>
-      <a href="blogs.html">Blog</a>
-      <a href="newsletters.html">Newsletter</a>
-      <a href="content.html">Content</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p class="muted">&copy; 2026 Easterling Media &amp; Systems</p>
-  </div>
+<footer class="qh-footer">
+  <p>&copy; 2026 Easterling Media &amp; Systems</p>
+  <nav aria-label="Site directory">
+    <a aria-current="page" href="builds.html">Builds</a>
+    <a href="blogs.html">Writing</a>
+    <a href="newsletters.html">Newsletter</a>
+    <a href="nagikumo-chillfi.html">NagiKumo ChillFi</a>
+    <a href="content.html">Content</a>
+    <a href="about.html">About Tony</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav class="qh-social" aria-label="Channel and email links">
+    <a href="https://www.youtube.com/@NagiKumoChillFi">YouTube</a>
+    <a href="https://www.instagram.com/nagikumochillfi/">Instagram</a>
+    <a href="https://www.tiktok.com/@nagikumochillfi">TikTok</a>
+    <a href="https://linktr.ee/NagiKumoChillFi">Linktree</a>
+    <a href="mailto:tonyeasterlingappsdev@gmail.com">Email</a>
+  </nav>
 </footer>
 </body>
 </html>

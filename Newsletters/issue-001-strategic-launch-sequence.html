@@ -6,238 +6,33 @@
   <title>Issue #001 – Building Quietly</title>
   <meta name="description" content="Issue #001 of the newsletter: Building Quietly." />
 
-  <!-- Uses your site CSS if you have it -->
   <link rel="stylesheet" href="../styles.css" />
 
-  <style>
-    :root{
-      --bg: #0b0f19;
-      --card: rgba(255,255,255,0.06);
-      --card-solid: #0f1629;
-      --text: rgba(255,255,255,0.92);
-      --muted: rgba(255,255,255,0.68);
-      --line: rgba(255,255,255,0.12);
-      --accent: rgba(255,255,255,0.92);
-      --shadow: 0 18px 60px rgba(0,0,0,0.45);
-      --radius: 18px;
-    }
-
-    /* Light mode fallback if user prefers */
-    @media (prefers-color-scheme: light) {
-      :root{
-        --bg: #f6f7fb;
-        --card: rgba(0,0,0,0.03);
-        --card-solid: #ffffff;
-        --text: rgba(10,12,16,0.92);
-        --muted: rgba(10,12,16,0.62);
-        --line: rgba(10,12,16,0.12);
-        --accent: rgba(10,12,16,0.92);
-        --shadow: 0 18px 60px rgba(10,12,16,0.10);
-      }
-    }
-
-    body{
-      margin:0;
-      background: radial-gradient(900px 500px at 20% 0%, rgba(255,255,255,0.08), transparent 60%),
-                  radial-gradient(900px 500px at 80% 10%, rgba(255,255,255,0.06), transparent 55%),
-                  var(--bg);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    .wrap{
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 48px 18px 80px;
-    }
-
-    .topbar{
-      display:flex;
-      justify-content: space-between;
-      align-items:center;
-      gap:16px;
-      margin-bottom: 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .topbar a{
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
-    }
-    .topbar a:hover{
-      color: var(--text);
-      border-bottom-color: var(--line);
-    }
-
-    .card{
-      background: linear-gradient(180deg, var(--card) 0%, transparent 120%), var(--card-solid);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 34px 34px 28px;
-    }
-
-    .meta{
-      display:flex;
-      flex-wrap: wrap;
-      gap:10px;
-      align-items:center;
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .pill{
-      border: 1px solid var(--line);
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.02);
-    }
-
-    h1{
-      margin: 0 0 10px;
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .deck{
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.55;
-      max-width: 70ch;
-    }
-
-    .divider{
-      height:1px;
-      background: var(--line);
-      margin: 26px 0;
-    }
-
-    h2{
-      margin: 24px 0 10px;
-      font-size: 18px;
-      letter-spacing: -0.01em;
-    }
-
-    p{
-      margin: 12px 0;
-      line-height: 1.75;
-      font-size: 16px;
-      max-width: 75ch;
-    }
-
-    ul{
-      margin: 10px 0 0 18px;
-      padding: 0;
-    }
-
-    li{
-      margin: 8px 0;
-      line-height: 1.6;
-      color: var(--text);
-    }
-
-    .callout{
-      margin: 18px 0 6px;
-      padding: 16px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.03);
-    }
-    .callout strong{
-      display:block;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-    .callout p{
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    .signature{
-      margin-top: 24px;
-      display:flex;
-      gap:14px;
-      align-items:center;
-      color: var(--muted);
-    }
-
-    .avatar{
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.06);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .actions{
-      margin-top: 22px;
-      display:flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items:center;
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:8px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      text-decoration:none;
-      font-size: 14px;
-      line-height: 1;
-    }
-    .btn:hover{
-      background: rgba(255,255,255,0.07);
-    }
-
-    .btn-primary{
-      background: rgba(255,255,255,0.10);
-      border-color: rgba(255,255,255,0.16);
-    }
-
-    footer{
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 13px;
-      text-align:center;
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/quiet-hours-articles.css" />
+  <link rel="stylesheet" href="../assets/quiet-hours.css">
 </head>
 
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>Newsletter</div>
-      <div>
-        <a href="../newsletter.html">← Back to archive</a>
-      </div>
-    </div>
-
-    <article class="card">
-      <div class="meta">
-        <span class="pill">Issue #001</span>
-        <span class="pill">Feb 2026</span>
-        <span class="pill">~3 min read</span>
+<body class="qh-article-page">
+<a class="qh-skip" href="#main-content">Skip to content</a>
+<header class="qh-mast">
+  <a class="qh-wordmark" href="../index.html" aria-label="Easterling Media &amp; Systems home">
+    <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
+  </a>
+  <nav class="qh-nav" aria-label="Primary navigation">
+    <a class="qh-support" href="../index.html#pilot">The pilot</a>
+    <a href="../index.html#workshop">Workshop</a>
+    <a class="qh-support" href="../about.html">About</a>
+    <a class="qh-contact" href="../contact.html">Contact <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+  <main id="main-content" class="qh-reading">
+    <a class="qh-return" href="../newsletter.html">← Back to archive</a>
+    <article class="qh-article">
+      <div class="qh-issue-meta">
+        <span>Newsletter</span>
+        <span>Issue #001</span>
+        <span><time datetime="2026-02">Feb 2026</time></span>
+        <span>~3 min read</span>
       </div>
 
       <h1>Building Quietly</h1>
@@ -278,27 +73,46 @@
       </p>
 
       <div class="signature">
-        <div class="avatar">T</div>
+        <div class="avatar" aria-hidden="true">T</div>
         <div>
-          <div style="color: var(--text); font-weight: 600;">Tony</div>
-          <div style="font-size: 13px;">Building systems that compound.</div>
+          <strong>Tony</strong>
+          <div>Building systems that compound.</div>
         </div>
       </div>
 
       <div class="actions">
-        <a class="btn btn-primary" href="../newsletter.html">View all issues</a>
+        <a class="btn primary" href="../newsletter.html">View all issues</a>
         <a class="btn" href="../contact.html">Reply / Contact</a>
       </div>
     </article>
 
-    <footer>
+    <p class="qh-archive-note">
       © <span id="year"></span> • Archived newsletter issue
-    </footer>
-  </div>
+    </p>
+  </main>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+<footer class="qh-footer">
+  <p>&copy; 2026 Easterling Media &amp; Systems</p>
+  <nav aria-label="Site directory">
+    <a href="../builds.html">Builds</a>
+    <a href="../blogs.html">Writing</a>
+    <a href="../newsletters.html">Newsletter</a>
+    <a href="../nagikumo-chillfi.html">NagiKumo ChillFi</a>
+    <a href="../content.html">Content</a>
+    <a href="../about.html">About Tony</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+  <nav class="qh-social" aria-label="Channel and email links">
+    <a href="https://www.youtube.com/@NagiKumoChillFi">YouTube</a>
+    <a href="https://www.instagram.com/nagikumochillfi/">Instagram</a>
+    <a href="https://www.tiktok.com/@nagikumochillfi">TikTok</a>
+    <a href="https://linktr.ee/NagiKumoChillFi">Linktree</a>
+    <a href="mailto:tonyeasterlingappsdev@gmail.com">Email</a>
+  </nav>
+</footer>
 </body>
 </html>
 

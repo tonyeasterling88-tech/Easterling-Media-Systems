@@ -1,23 +1,12 @@
 (function () {
   const search = document.querySelector('#post-search');
   const tagFilter = document.querySelector('#tag-filter');
+  const emptyState = document.querySelector('#post-empty');
   const cards = Array.from(document.querySelectorAll('article.card[data-tags]'));
-
-  function markActiveNavLink() {
-    const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    const activeTargets = currentPage === 'index.html' ? ['index.html', ''] : [currentPage];
-
-    document.querySelectorAll('nav a[href]').forEach((link) => {
-      const hrefPage = (link.getAttribute('href') || '').split('/').pop().toLowerCase();
-      if (!activeTargets.includes(hrefPage)) return;
-      link.classList.add('is-active');
-      link.setAttribute('aria-current', 'page');
-    });
-  }
 
   function applyFilters() {
     if (!cards.length) return;
-    const q = (search?.value || '').toLowerCase();
+    const q = (search?.value || '').trim().toLowerCase();
     const tag = tagFilter?.value || 'all';
     cards.forEach((card) => {
       const txt = card.textContent.toLowerCase();
@@ -27,12 +16,19 @@
         .map((value) => value.trim().toLowerCase())
         .filter(Boolean);
       const matchesTag = tag === 'all' || tags.includes(tag);
-      card.style.display = matchesText && matchesTag ? '' : 'none';
+      card.hidden = !(matchesText && matchesTag);
     });
+    if (emptyState) emptyState.hidden = cards.some(card => !card.hidden);
   }
 
   search?.addEventListener('input', applyFilters);
   tagFilter?.addEventListener('change', applyFilters);
+  document.querySelector('#post-reset')?.addEventListener('click', () => {
+    search.value = '';
+    tagFilter.value = 'all';
+    applyFilters();
+    search.focus();
+  });
 
   function wireBuildFilters() {
     const filterRoot = document.querySelector('[data-build-filter]');
@@ -43,7 +39,10 @@
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
         const filter = button.dataset.filter || 'All';
-        buttons.forEach((btn) => btn.classList.toggle('is-active', btn === button));
+        buttons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn === button);
+          btn.setAttribute('aria-pressed', String(btn === button));
+        });
         buildCards.forEach((card) => {
           const matches = filter === 'All' || card.dataset.status === filter;
           card.classList.toggle('is-hidden', !matches);
@@ -159,7 +158,7 @@
       if (response.ok) {
         const payload = await response.json();
         if (Array.isArray(payload?.videos)) {
-          return payload.videos.slice(0, 12);
+          return readFeedVideos(payload);
         }
       }
     } catch (apiErr) {
@@ -179,7 +178,21 @@
     }
 
     const payload = await response.json();
-    return Array.isArray(payload?.videos) ? payload.videos.slice(0, 12) : [];
+    return readFeedVideos(payload);
+  }
+
+  function readFeedVideos(payload) {
+    const videos = Array.isArray(payload?.videos) ? payload.videos.slice(0, 12) : [];
+    if (payload?.channel?.source !== 'youtube-data-api') return videos;
+    // Search snippets arrive as HTML-encoded text, including in the cached feed.
+    const decoder = document.createElement('textarea');
+    return videos.map(video => ({
+      ...video,
+      title: String(video.title || '').replace(/&(?:[a-z]+|#\d+|#x[0-9a-f]+);/gi, entity => {
+        decoder.innerHTML = entity;
+        return decoder.value;
+      }),
+    }));
   }
 
   function renderVideoCard(video) {
@@ -261,7 +274,6 @@
   }
 
   // initIntersectionReveals();
-  markActiveNavLink();
   wireBuildFilters();
   updateYouTubeVideos();
   updateLatestYouTubeThumbnail();

@@ -18,18 +18,19 @@ async function loadRenderer() {
   return sandbox.EMSNewsletterRenderer;
 }
 
-test('newsletter page uses the warm desk-system presentation', async () => {
+test('newsletter reader and archive use the Quiet Hours presentation', async () => {
   const [html, css] = await Promise.all([
     read('newsletters.html'),
     read('assets/newsletter.css'),
   ]);
 
   assert.match(html, /class="newsletter-page"/);
-  assert.match(html, /assets\/newsletter\.css\?v=20260930/);
+  assert.match(html, /assets\/newsletter\.css\?v=20261203/);
   assert.match(html, /id="newsletter-reader"/);
   assert.match(html, /data-newsletter-archive/);
-  assert.match(css, /--paper:\s*#faf7f2/);
-  assert.match(css, /--accent:\s*#b4691e/);
+  assert.match(html, /href="#newsletter-archive"/);
+  assert.match(css, /--paper:\s*var\(--qh-paper, #f7f4e9\)/);
+  assert.match(css, /--ink:\s*var\(--qh-ink, #213d32\)/);
   assert.match(css, /\.ems-archive-item/);
   assert.doesNotMatch(css, /#67e8f9|#22d3ee|#a855f7/i);
 });
