@@ -7,7 +7,7 @@
   <meta name="description" content="Public build notes for Finpilot Payoff, a legacy debt payoff planning experiment." />
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/site.js"></script>
-  <link rel="stylesheet" href="assets/quiet-hours.css">
+  <link rel="stylesheet" href="assets/quiet-hours.css?v=menu-1">
 </head>
 <body class="build-detail-page">
 <a class="qh-skip" href="#main-content">Skip to content</a>
@@ -16,11 +16,39 @@
     <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
   </a>
   <nav class="qh-nav" aria-label="Primary navigation">
-    <a class="qh-support" href="index.html#services">Services</a>
-    <a href="index.html#workshop">Workshop</a>
-    <a class="qh-support" href="about.html">About</a>
-    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Services</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="index.html#services"><strong>Local campaign planning</strong><span>Choose an audience, offer, and way to measure it.</span></a></li>
+        <li><a href="contact.html#contact-title"><strong>Discuss your business</strong><span>Tell Tony what you want to promote.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Workshop</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="index.html#workshop"><strong>Featured projects</strong><span>See the work up close through selected examples.</span></a></li>
+        <li><a href="builds.html"><strong>Build archive</strong><span>Explore the software and systems Tony builds.</span></a></li>
+        <li><a href="index.html#editorial"><strong>Editorial</strong><span>Read featured notes from the workshop.</span></a></li>
+        <li><a href="newsletters.html"><strong>Newsletter</strong><span>Browse the complete issue archive.</span></a></li>
+        <li><a href="nagikumo-chillfi.html#season-one"><strong>NagiKumo ChillFi</strong><span>Visit the ten settings of Season 1.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>About</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="about.html"><strong>The systems framework</strong><span>How Tony approaches research, design, and delivery.</span></a></li>
+        <li><a href="blogs/how-i-built-and-published-my-first-app.html"><strong>Building the first app</strong><span>Tony’s account of publishing his first app.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Contact</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="contact.html"><strong>Contact form</strong><span>Send Tony a question or business inquiry.</span></a></li>
+        <li><a href="mailto:tonyeasterlingappsdev@gmail.com"><strong>Email Tony</strong><span>Open a message in your email app.</span></a></li>
+      </ul>
+    </details>
   </nav>
+  <script defer src="assets/quiet-hours-nav.js"></script>
 </header>
 <main id="main-content">
   <section class="build-detail-hero"><div class="detail-shell build-detail-grid"><div><span class="eyebrow">Build Notes</span><h1>Finpilot Payoff exists as a legacy payoff-planning experiment.</h1><p class="muted">A private-source project exploring how AI-guided planning could help everyday users compare debt payoff paths and understand next actions.</p><div class="cta-row"><a class="btn primary" href="builds.html">Back to Builds</a></div></div><aside class="project-facts-panel"><h2>Project Facts</h2><dl><div><dt>Status</dt><dd>Legacy</dd></div><div><dt>Stack</dt><dd>Next.js, Firebase, OpenAI</dd></div><div><dt>Focus</dt><dd>Debt payoff planning</dd></div><div><dt>Source</dt><dd>Private</dd></div></dl></aside></div></section>

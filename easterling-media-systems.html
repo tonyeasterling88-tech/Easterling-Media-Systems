@@ -7,7 +7,7 @@
   <meta name="description" content="The static website, Firebase intake, sync scripts, and content system behind Easterling Media & Systems." />
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/site.js"></script>
-  <link rel="stylesheet" href="assets/quiet-hours.css">
+  <link rel="stylesheet" href="assets/quiet-hours.css?v=menu-1">
 </head>
 <body class="build-detail-page">
 <a class="qh-skip" href="#main-content">Skip to content</a>
@@ -16,11 +16,39 @@
     <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
   </a>
   <nav class="qh-nav" aria-label="Primary navigation">
-    <a class="qh-support" href="index.html#services">Services</a>
-    <a href="index.html#workshop">Workshop</a>
-    <a class="qh-support" href="about.html">About</a>
-    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Services</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="index.html#services"><strong>Local campaign planning</strong><span>Choose an audience, offer, and way to measure it.</span></a></li>
+        <li><a href="contact.html#contact-title"><strong>Discuss your business</strong><span>Tell Tony what you want to promote.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Workshop</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="index.html#workshop"><strong>Featured projects</strong><span>See the work up close through selected examples.</span></a></li>
+        <li><a href="builds.html"><strong>Build archive</strong><span>Explore the software and systems Tony builds.</span></a></li>
+        <li><a href="index.html#editorial"><strong>Editorial</strong><span>Read featured notes from the workshop.</span></a></li>
+        <li><a href="newsletters.html"><strong>Newsletter</strong><span>Browse the complete issue archive.</span></a></li>
+        <li><a href="nagikumo-chillfi.html#season-one"><strong>NagiKumo ChillFi</strong><span>Visit the ten settings of Season 1.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>About</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="about.html"><strong>The systems framework</strong><span>How Tony approaches research, design, and delivery.</span></a></li>
+        <li><a href="blogs/how-i-built-and-published-my-first-app.html"><strong>Building the first app</strong><span>Tony’s account of publishing his first app.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Contact</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="contact.html"><strong>Contact form</strong><span>Send Tony a question or business inquiry.</span></a></li>
+        <li><a href="mailto:tonyeasterlingappsdev@gmail.com"><strong>Email Tony</strong><span>Open a message in your email app.</span></a></li>
+      </ul>
+    </details>
   </nav>
+  <script defer src="assets/quiet-hours-nav.js"></script>
 </header>
 <main id="main-content">
   <section class="build-detail-hero"><div class="detail-shell build-detail-grid"><div><span class="eyebrow">Easterling Media &amp; Systems</span><h1>The static command center for builds, content, and intake.</h1><p class="muted">This repo is the public site: static HTML/CSS/JS, Firebase Realtime Database rules, local publishing scripts, and content pages for builds, posts, newsletters, and video.</p><div class="cta-row"><a class="btn primary" href="/">Open Home</a><a class="btn" href="posts/from-idea-to-live-website-a-small-win-that-moves-everything-forward.html">Read Launch Note</a></div></div><aside class="project-facts-panel"><h2>Project Facts</h2><dl><div><dt>Type</dt><dd>Static website and content hub</dd></div><div><dt>Runtime</dt><dd>HTML, CSS, JavaScript, Node scripts</dd></div><div><dt>Data</dt><dd>Firebase Realtime Database signups</dd></div><div><dt>Ops</dt><dd>Owned newsletter, YouTube, Google Sheets</dd></div></dl></aside></div></section>

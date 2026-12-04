@@ -18,10 +18,9 @@
   <meta name="twitter:description" content="Explore local marketing services, builds, field notes, and NagiKumo ChillFi from Tony Easterling." />
   <meta name="twitter:image" content="https://www.easterlingmediasystems.com/assets/quiet-hours-cafe.webp" />
   <meta name="color-scheme" content="light" />
-  <link rel="stylesheet" href="assets/home.css" />
+  <link rel="stylesheet" href="assets/home.css?v=showcase-1" />
   <script defer src="assets/site.js"></script>
   <script type="module" src="assets/closed-testing.js"></script>
-  <script defer src="assets/newsletters.js?v=20260930"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -41,7 +40,7 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="assets/quiet-hours.css">
+  <link rel="stylesheet" href="assets/quiet-hours.css?v=menu-1">
 </head>
 <body class="quiet-home">
   <a class="qh-skip" href="#main-content">Skip to content</a>
@@ -50,11 +49,39 @@
     <span class="qh-seal" aria-hidden="true">E</span><span>Easterling<small>Media &amp; Systems</small></span>
   </a>
   <nav class="qh-nav" aria-label="Primary navigation">
-    <a class="qh-support" href="#services">Services</a>
-    <a href="#workshop">Workshop</a>
-    <a class="qh-support" href="about.html">About</a>
-    <a class="qh-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Services</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="#services"><strong>Local campaign planning</strong><span>Choose an audience, offer, and way to measure it.</span></a></li>
+        <li><a href="contact.html#contact-title"><strong>Discuss your business</strong><span>Tell Tony what you want to promote.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Workshop</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="#workshop"><strong>Featured projects</strong><span>See the work up close through selected examples.</span></a></li>
+        <li><a href="builds.html"><strong>Build archive</strong><span>Explore the software and systems Tony builds.</span></a></li>
+        <li><a href="#editorial"><strong>Editorial</strong><span>Read featured notes from the workshop.</span></a></li>
+        <li><a href="newsletters.html"><strong>Newsletter</strong><span>Browse the complete issue archive.</span></a></li>
+        <li><a href="nagikumo-chillfi.html#season-one"><strong>NagiKumo ChillFi</strong><span>Visit the ten settings of Season 1.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>About</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="about.html"><strong>The systems framework</strong><span>How Tony approaches research, design, and delivery.</span></a></li>
+        <li><a href="blogs/how-i-built-and-published-my-first-app.html"><strong>Building the first app</strong><span>Tony’s account of publishing his first app.</span></a></li>
+      </ul>
+    </details>
+    <details class="qh-menu" name="qh-primary">
+      <summary>Contact</summary>
+      <ul class="qh-menu-panel">
+        <li><a href="contact.html"><strong>Contact form</strong><span>Send Tony a question or business inquiry.</span></a></li>
+        <li><a href="mailto:tonyeasterlingappsdev@gmail.com"><strong>Email Tony</strong><span>Open a message in your email app.</span></a></li>
+      </ul>
+    </details>
   </nav>
+  <script defer src="assets/quiet-hours-nav.js"></script>
 </header>
 
   <main id="main-content">
@@ -87,36 +114,68 @@
       </div>
     </section>
 
-    <section class="qh-home-work qh-home-pad" id="workshop" aria-labelledby="work-title">
-      <div>
-        <p class="qh-home-kicker">From Tony’s workshop</p>
-        <h2 id="work-title">Elsewhere at Easterling.</h2>
-      </div>
-      <div class="qh-home-index">
-        <a href="builds.html"><b>Builds</b><span class="note">MindMark and other public projects</span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="blogs.html"><b>Field notes</b><span class="note">Decisions behind the builds</span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="newsletters.html"><b>Newsletter</b><span class="note">Dispatches from the workshop</span><span class="arrow" aria-hidden="true">↗</span></a>
-        <a href="nagikumo-chillfi.html#season-one"><b>NagiKumo ChillFi</b><span class="note">Ten lo-fi episodes with Nagi and Kumo</span><span class="arrow" aria-hidden="true">↗</span></a>
+    <section class="qh-showcase qh-home-pad" id="workshop" aria-labelledby="workshop-title">
+      <div class="qh-showcase-inner">
+        <div class="qh-showcase-heading">
+          <h2 id="workshop-title">From the workshop</h2>
+          <a class="qh-showcase-textlink" href="builds.html">All projects <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="qh-showcase-grid">
+          <article class="qh-showcase-project">
+            <a class="qh-showcase-image" href="https://www.youtube.com/watch?v=VrylQev5vNE" aria-label="Watch Train Ride Sunset on YouTube">
+              <img src="assets/nagikumo/train-ride-sunset.jpg" width="1800" height="1012" loading="lazy" decoding="async" alt="Nagi and Kumo aboard a train at sunset, with golden fields beyond the window.">
+            </a>
+            <p class="qh-home-kicker">NagiKumo ChillFi · Episode 03</p>
+            <h3>Train Ride Sunset</h3>
+            <p class="qh-showcase-description">Nagi works by the train window while Kumo sleeps beside her. Settle in for 49 minutes of instrumental Japanese lo-fi.</p>
+            <div class="qh-showcase-actions">
+              <a class="qh-showcase-primary" href="https://www.youtube.com/watch?v=VrylQev5vNE">Watch the episode <span aria-hidden="true">↗</span></a>
+              <a class="qh-showcase-textlink" href="nagikumo-chillfi.html#season-one">All 10 episodes <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="qh-showcase-project">
+            <a class="qh-showcase-image qh-showcase-game" href="https://pixel-chomp.tonyeasterling88.chatgpt.site/" aria-label="Play Pixel Chomp in your browser">
+              <img src="assets/workshop/pixel-chomp-maze.webp" width="1024" height="565" loading="lazy" decoding="async" alt="Pixel Chomp in play, with the yellow player collecting pellets in a blue maze.">
+            </a>
+            <p class="qh-home-kicker">Browser game · Arcade</p>
+            <h3>Pixel Chomp</h3>
+            <p class="qh-showcase-description">Collect pellets, dodge the chasers, and clear the maze. Play with the arrow keys or swipe on a touchscreen.</p>
+            <div class="qh-showcase-actions">
+              <a class="qh-showcase-primary" href="https://pixel-chomp.tonyeasterling88.chatgpt.site/">Play Pixel Chomp <span aria-hidden="true">↗</span></a>
+              <a class="qh-showcase-textlink" href="pixel-chomp.html">Build notes <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="qh-home-reading qh-home-pad" aria-labelledby="reading-title">
-      <h2 id="reading-title">From the writing desk</h2>
-      <div class="qh-home-dispatches">
-        <article class="qh-home-dispatch">
-          <p class="qh-home-kicker">Field note</p>
-          <h3><a href="posts/august-10-systems-note-build-for-the-next-episode.html">Systems Note: Build for the Next Episode</a></h3>
-          <p>How a growing episode list led to a responsive carousel and quiet, visitor-controlled previews.</p>
-        </article>
-        <div class="qh-home-dispatch">
-          <div data-newsletter-home-issue>
-            <div class="newsletter-spotlight">
-              <p class="qh-home-kicker">Latest issue</p>
-              <h3><a href="newsletters.html?issue=systems-update-from-the-workshop-to-the-world#newsletter-reader">Systems Update — From the Workshop to the World</a></h3>
-              <p><time datetime="2026-09-29">September 29, 2026</time></p>
-              <p>A dispatch on MindMark closed testing, the on-site newsletter, and NagiKumo Season 1.</p>
-            </div>
-          </div>
+    <section id="editorial" class="qh-editorial qh-home-pad" aria-labelledby="editorial-title">
+      <div class="qh-editorial-inner">
+        <div class="qh-editorial-heading">
+          <h2 id="editorial-title">Editorial</h2>
+          <nav class="qh-editorial-nav" aria-label="Writing archives">
+            <a href="blogs.html">All field notes</a>
+            <a href="newsletters.html#newsletter-reader">Latest newsletter</a>
+          </nav>
+        </div>
+        <div class="qh-editorial-samples">
+          <article class="qh-editorial-sample" aria-labelledby="editorial-note-title">
+            <p class="qh-editorial-meta"><span>Field note</span><time datetime="2026-06-08">June 8, 2026</time></p>
+            <h3 id="editorial-note-title">Systems Note: Keeping Static Sites Current</h3>
+            <blockquote cite="posts/june-8-systems-note-keeping-static-sites-current.html">
+              <p>I like the calm of a static site: it is fast, legible, and easy to maintain. The tradeoff is that a public page can go stale the moment it depends on a live stream of content.</p>
+            </blockquote>
+            <a class="qh-editorial-read" href="posts/june-8-systems-note-keeping-static-sites-current.html">Read the field note <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="qh-editorial-sample" aria-labelledby="editorial-issue-title">
+            <p class="qh-editorial-meta"><span>Newsletter</span><time datetime="2026-09-29">September 29, 2026</time></p>
+            <h3 id="editorial-issue-title">Systems Update — From the Workshop to the World</h3>
+            <blockquote cite="newsletters.html?issue=systems-update-from-the-workshop-to-the-world#newsletter-reader">
+              <p>Each episode is its own place, with a familiar calm running through the series.</p>
+              <p>The music and artwork travel together, building a small world one release at a time.</p>
+            </blockquote>
+            <a class="qh-editorial-read" href="newsletters.html?issue=systems-update-from-the-workshop-to-the-world#newsletter-reader">Read the full issue <span aria-hidden="true">→</span></a>
+          </article>
         </div>
       </div>
     </section>

@@ -71,40 +71,45 @@ test('home introduces marketing services with an uncaptioned photograph and a di
   assert.deepEqual([...services.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), ['Timing', 'Offer', 'Results']);
 });
 
-test('workshop provides direct paths to four real collections', async () => {
-  const links = tags(section('workshop'), 'a').map(tag => attribute(tag, 'href'));
-  assert.deepEqual(links, ['builds.html', 'blogs.html', 'newsletters.html', 'nagikumo-chillfi.html#season-one']);
-  for (const link of links) {
-    const [file, fragment] = link.split('#');
-    const destination = await readFile(file, 'utf8');
-    assert.match(destination, /<main\b/i);
-    if (fragment) assert.ok(destination.includes('id="' + fragment + '"'));
+test('workshop projects include original media and direct links to the work', async () => {
+  const projects = [...section('workshop').matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.ok(projects.length >= 2);
+  for (const [, project] of projects) {
+    const [preview] = tags(project, 'img');
+    assert.ok(preview && attribute(preview, 'alt'));
+    const asset = await readFile(attribute(preview, 'src'));
+    assert.ok(asset.length > 0);
+    const links = tags(project, 'a').map(tag => attribute(tag, 'href'));
+    const destination = links.find(link => link.startsWith('https://'));
+    const projectPage = links.find(link => link.includes('.html') && !link.startsWith('https://'));
+    assert.ok(destination && projectPage, 'each example has a direct action and a project page');
+    const original = await readFile(projectPage.split('#')[0], 'utf8');
+    const publicLinks = tags(original, 'a').map(tag => attribute(tag, 'href')).filter(href => href?.startsWith('https://'));
+    assert.ok(publicLinks.some(href => new URL(href).href === new URL(destination).href), 'direct action matches the site’s own project page');
   }
 });
 
-test('homepage shows the latest newsletter without the archive count', async () => {
+test('each editorial excerpt is verbatim and links to its published source', async () => {
+  const editorial = section('editorial');
+  const archive = JSON.parse(await readFile('assets/newsletter-issues.json', 'utf8'));
+  const quotes = [...editorial.matchAll(/<blockquote cite="([^"]+)">([\s\S]*?)<\/blockquote>/g)];
+  assert.ok(quotes.length >= 2);
+  for (const [, href, excerpt] of quotes) {
+    const url = new URL(href, 'https://www.easterlingmediasystems.com/');
+    const source = url.searchParams.has('issue')
+      ? archive.issues.find(issue => issue.slug === url.searchParams.get('issue'))?.html
+      : await readFile(url.pathname.slice(1), 'utf8');
+    assert.ok(source, 'published source exists');
+    const paragraphs = [...excerpt.matchAll(/<p>([^<]+)<\/p>/g)].map(match => match[1]);
+    assert.ok(paragraphs.length > 0);
+    for (const paragraph of paragraphs) assert.ok(source.includes(paragraph), 'quotation matches source');
+    assert.ok(editorial.includes('href="' + href + '"'), 'reader can continue into the same piece');
+  }
+  assert.ok(editorial.includes('href="newsletters.html#newsletter-reader"'));
   assert.equal(countAttribute('data-newsletter-archive-status'), 0);
-  for (const hook of ['data-newsletter-home-issue', 'data-site-total-visits', 'data-site-your-visits', 'data-site-other-visits']) {
-    assert.equal(countAttribute(hook), 1, hook);
+  for (const metric of ['data-site-total-visits', 'data-site-your-visits', 'data-site-other-visits']) {
+    assert.equal(countAttribute(metric), 1, metric);
   }
-
-  const scripts = tags(html, 'script');
-  for (const filename of ['site.js', 'newsletters.js']) {
-    const matches = scripts.filter(tag => (attribute(tag, 'src') || '').split('?')[0] === 'assets/' + filename);
-    assert.equal(matches.length, 1, filename);
-    assert.match(matches[0], /\bdefer\b/);
-  }
-
-  const issues = JSON.parse(await readFile('assets/newsletter-issues.json', 'utf8')).issues;
-  const fallback = main.match(/data-newsletter-home-issue>([\s\S]*?)<\/h3>/)?.[1] ?? '';
-  const url = attribute(tags(fallback, 'a')[0], 'href');
-  const issue = issues.find(item => 'newsletters.html?issue=' + item.slug + '#newsletter-reader' === url);
-  assert.ok(issue, 'static fallback links to an issue in the newsletter archive');
-  assert.ok(fallback.includes(issue.title));
-  assert.match(main, /<time datetime="\d{4}-\d{2}-\d{2}">/);
-  const note = tags(main, 'a').map(tag => attribute(tag, 'href')).find(href => href.startsWith('posts/'));
-  assert.ok(note);
-  assert.match(await readFile(note, 'utf8'), /Build for the Next Episode/i);
 });
 
 test('semantic headings, skip target, and controls work without a homepage script', () => {
