@@ -30,7 +30,9 @@ test('all public pages share the Quiet Hours masthead, navigation and accessible
         const absolute = page ? path.resolve(directory, page) : path.resolve(file);
         return path.relative('.', absolute) + (fragment ? '#' + fragment : '');
       });
-      assert.deepEqual(destinations, ['index.html#pilot', 'index.html#workshop', 'about.html', 'contact.html'], file);
+      assert.deepEqual(destinations, ['index.html#services', 'index.html#workshop', 'about.html', 'contact.html'], file);
+      const firstLink = nav[1].match(/<a\b[^>]*>([^<]*)<\/a>/);
+      assert.equal(firstLink?.[1].trim(), 'Services', file);
     }
   }
 });

@@ -24,7 +24,7 @@ function countAttribute(name) {
   return tags(main, '[a-z][a-z0-9-]*').filter(tag => new RegExp('\\s' + name + '(?:\\s|=|>)').test(tag)).length;
 }
 
-test('home describes the pilot in search, social previews, and organization data', () => {
+test('home describes local marketing in search, social previews, and organization data', () => {
   const site = 'https://www.easterlingmediasystems.com/';
   const links = tags(html, 'link').filter(tag => attribute(tag, 'rel') === 'canonical');
   assert.deepEqual(links.map(tag => attribute(tag, 'href')), [site]);
@@ -33,7 +33,8 @@ test('home describes the pilot in search, social previews, and organization data
     attribute(tag, 'property') || attribute(tag, 'name'),
     attribute(tag, 'content'),
   ]));
-  assert.match(meta.description, /30.day local marketing pilot/i);
+  assert.match(meta.description, /marketing services/i);
+  assert.doesNotMatch(html, /\bpilots?\b|30.day/i);
   assert.equal(meta['og:url'], site);
   assert.equal(meta['og:type'], 'website');
   assert.equal(meta['twitter:card'], 'summary_large_image');
@@ -48,12 +49,13 @@ test('home describes the pilot in search, social previews, and organization data
   assert.match(schema.name, /Easterling Media & Systems/);
 });
 
-test('pilot shows the café photograph and gives an internal inquiry path before the example', async () => {
+test('home introduces marketing services with an uncaptioned photograph and a direct contact link', async () => {
   const firstSection = main.match(/<section\b[^>]*>([\s\S]*?)<\/section>/i)?.[1] ?? '';
-  assert.match(firstSection, /30-day local marketing pilot/i);
+  assert.match(firstSection, /Local business marketing/);
+  assert.equal(tags(firstSection, 'figcaption').length, 0);
   assert.match(firstSection, /<h1\b[^>]*>Marketing for<br\s*\/?>your <em>quiet hours\.<\/em><\/h1>/i);
-  assert.match(firstSection, /href="(?:\.\/|\/)?contact\.html(?:#[\w-]+)?">Ask Tony about a pilot/);
-  assert.match(firstSection, /href="#pilot">See an example/);
+  assert.match(firstSection, /href="contact\.html">Get in touch<\/a>/);
+  assert.match(firstSection, /href="#services">Explore services/);
   const [image] = tags(firstSection, 'img');
   assert.equal(attribute(image, 'src'), 'assets/quiet-hours-cafe.webp');
   assert.match(attribute(image, 'alt'), /café table.*cappuccino.*croissant/i);
@@ -64,11 +66,9 @@ test('pilot shows the café photograph and gives an internal inquiry path before
   assert.equal(imageBytes.toString('ascii', 0, 4), 'RIFF');
   assert.equal(imageBytes.toString('ascii', 8, 12), 'WEBP');
 
-  const pilot = section('pilot');
-  assert.match(pilot, /A Tuesday at the café/);
-  assert.deepEqual([...pilot.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), ['The hours', 'The offer', 'The measure']);
-  assert.match(pilot, /same two hours before and during the 30-day pilot/);
-  assert.match(pilot, /<details\b[^>]*>\s*<summary>What happens after 30 days\?<\/summary>[\s\S]*?<\/details>/);
+  const services = section('services');
+  assert.match(services, /Local campaign planning/);
+  assert.deepEqual([...services.matchAll(/<dt>([^<]+)<\/dt>/g)].map(match => match[1]), ['Timing', 'Offer', 'Results']);
 });
 
 test('workshop provides direct paths to four real collections', async () => {
@@ -82,8 +82,9 @@ test('workshop provides direct paths to four real collections', async () => {
   }
 });
 
-test('newsletter, writing and visitor totals remain accessible under the pilot', async () => {
-  for (const hook of ['data-newsletter-home-issue', 'data-newsletter-archive-status', 'data-site-total-visits', 'data-site-your-visits', 'data-site-other-visits']) {
+test('homepage shows the latest newsletter without the archive count', async () => {
+  assert.equal(countAttribute('data-newsletter-archive-status'), 0);
+  for (const hook of ['data-newsletter-home-issue', 'data-site-total-visits', 'data-site-your-visits', 'data-site-other-visits']) {
     assert.equal(countAttribute(hook), 1, hook);
   }
 
